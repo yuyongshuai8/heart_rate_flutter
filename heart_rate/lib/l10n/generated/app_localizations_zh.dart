@@ -416,6 +416,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get year => '年';
 
   @override
+  String get minimumDuration120s => '至少 120 秒';
+
+  @override
+  String get proOnly => '仅 Pro 可用';
+
+  @override
   String get minimumDuration45s => '至少 45 秒';
 
   @override

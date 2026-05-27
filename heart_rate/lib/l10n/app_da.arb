@@ -136,6 +136,8 @@
   "reSubscribe": "Subscribe again",
   "month": "month",
   "year": "year",
+  "minimumDuration120s": "Mindst 120 s",
+  "proOnly": "Kun Pro",
   "minimumDuration45s": "45s min",
   "deductSuccessOnly": "Success only",
   "averageRriEvaluation": "Average rhythm interval for this measurement.",

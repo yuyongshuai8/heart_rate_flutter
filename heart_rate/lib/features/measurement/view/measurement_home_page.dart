@@ -22,7 +22,7 @@ class MeasurementHomePage extends StatefulWidget {
 
 class _MeasurementHomePageState extends State<MeasurementHomePage> {
   /// 当前选择的测量模式；非 Pro 用户选择深度测量时会进入支付页。
-  MeasurementMode _selectedMode = MeasurementMode.deep;
+  MeasurementMode _selectedMode = MeasurementMode.daily;
 
   @override
   void initState() {
@@ -103,7 +103,7 @@ class _MeasurementHomePageState extends State<MeasurementHomePage> {
                 context.push('/paywall');
                 return;
               }
-              context.push('/measurement/prepare');
+              context.push('/measurement/prepare', extra: _selectedMode);
             },
           ),
           const SizedBox(height: 14),

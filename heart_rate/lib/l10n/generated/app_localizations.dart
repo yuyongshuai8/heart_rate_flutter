@@ -912,6 +912,18 @@ abstract class AppLocalizations {
   /// **'year'**
   String get year;
 
+  /// No description provided for @minimumDuration120s.
+  ///
+  /// In en, this message translates to:
+  /// **'120s min'**
+  String get minimumDuration120s;
+
+  /// No description provided for @proOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro only'**
+  String get proOnly;
+
   /// No description provided for @minimumDuration45s.
   ///
   /// In en, this message translates to:

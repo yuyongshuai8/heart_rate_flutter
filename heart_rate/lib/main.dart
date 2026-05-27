@@ -9,6 +9,7 @@ import 'core/network/request_header_interceptor.dart';
 import 'core/session/anonymous_session_service.dart';
 import 'core/session/app_session_controller.dart';
 import 'core/storage/local_storage_service.dart';
+import 'features/measurement/viewmodel/measurement_flow_view_model.dart';
 import 'features/paywall/viewmodel/paywall_view_model.dart';
 import 'features/profile/viewmodel/profile_view_model.dart';
 import 'features/reports/viewmodel/report_history_view_model.dart';
@@ -43,6 +44,7 @@ Future<void> main() async {
       apiClient: apiClient,
       sessionController: sessionController,
       languageController: languageController,
+      measurementFlowViewModel: MeasurementFlowViewModel(),
       paywallViewModel: PaywallViewModel(),
       profileViewModel: ProfileViewModel(),
       reportHistoryViewModel: ReportHistoryViewModel(),

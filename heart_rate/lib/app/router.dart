@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/main/view/main_tab_shell.dart';
+import '../features/measurement/model/measurement_mode.dart';
 import '../features/measurement/view/analyzing_page.dart';
 import '../features/measurement/view/camera_measurement_page.dart';
 import '../features/measurement/view/measurement_prepare_page.dart';
@@ -24,19 +25,25 @@ GoRouter createAppRouter() {
       /// 测量前准备页，承载手指放置和扣次规则提示。
       GoRoute(
         path: '/measurement/prepare',
-        builder: (context, state) => const MeasurementPreparePage(),
+        builder: (context, state) {
+          return MeasurementPreparePage(mode: _measurementModeFromExtra(state));
+        },
       ),
 
       /// 相机采集页，后续接入真实 PPG image stream。
       GoRoute(
         path: '/measurement/camera',
-        builder: (context, state) => const CameraMeasurementPage(),
+        builder: (context, state) {
+          return CameraMeasurementPage(mode: _measurementModeFromExtra(state));
+        },
       ),
 
       /// 测量完成后的短暂分析页，结束后进入报告详情。
       GoRoute(
         path: '/measurement/analyzing',
-        builder: (context, state) => const AnalyzingPage(),
+        builder: (context, state) {
+          return AnalyzingPage(mode: _measurementModeFromExtra(state));
+        },
       ),
 
       /// 报告详情页，通过路径参数定位具体报告。
@@ -102,4 +109,11 @@ GoRouter createAppRouter() {
       GoRoute(path: '/about', builder: (context, state) => const AboutPage()),
     ],
   );
+}
+
+/// 从路由 extra 读取测量模式，缺省时回退到日常测量。
+MeasurementMode _measurementModeFromExtra(GoRouterState state) {
+  return state.extra is MeasurementMode
+      ? state.extra! as MeasurementMode
+      : MeasurementMode.daily;
 }

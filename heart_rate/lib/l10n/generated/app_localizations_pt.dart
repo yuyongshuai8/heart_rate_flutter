@@ -431,6 +431,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get year => 'year';
 
   @override
+  String get minimumDuration120s => 'Mínimo de 120 s';
+
+  @override
+  String get proOnly => 'Apenas Pro';
+
+  @override
   String get minimumDuration45s => '45s min';
 
   @override

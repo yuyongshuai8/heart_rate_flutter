@@ -431,6 +431,12 @@ class AppLocalizationsFi extends AppLocalizations {
   String get year => 'year';
 
   @override
+  String get minimumDuration120s => 'Vähintään 120 s';
+
+  @override
+  String get proOnly => 'Vain Pro';
+
+  @override
   String get minimumDuration45s => '45s min';
 
   @override

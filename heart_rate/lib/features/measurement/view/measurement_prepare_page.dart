@@ -3,11 +3,15 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/widgets/gradient_button.dart';
+import '../model/measurement_mode.dart';
 import '../../../l10n/generated/app_localizations.dart';
 
 /// 测量准备页，承载测量前提示，避免首页信息过载。
 class MeasurementPreparePage extends StatelessWidget {
-  const MeasurementPreparePage({super.key});
+  const MeasurementPreparePage({super.key, required this.mode});
+
+  /// 当前准备进入的测量模式。
+  final MeasurementMode mode;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +26,9 @@ class MeasurementPreparePage extends StatelessWidget {
             children: [
               _DarkTopBar(
                 title: localizations.measurementPreparation,
-                subtitle: localizations.dailyMeasurementDuration,
+                subtitle: mode == MeasurementMode.deep
+                    ? localizations.deepMeasurementDescription
+                    : localizations.dailyMeasurementDescription,
               ),
               const Spacer(),
               Container(
@@ -55,11 +61,12 @@ class MeasurementPreparePage extends StatelessWidget {
                 style: const TextStyle(color: Colors.white70, height: 1.5),
               ),
               const Spacer(),
-              _InfoPanel(localizations: localizations),
+              _InfoPanel(localizations: localizations, mode: mode),
               const SizedBox(height: 14),
               GradientButton(
                 label: localizations.openCameraAndStart,
-                onPressed: () => context.push('/measurement/camera'),
+                onPressed: () =>
+                    context.push('/measurement/camera', extra: mode),
               ),
             ],
           ),
@@ -70,10 +77,13 @@ class MeasurementPreparePage extends StatelessWidget {
 }
 
 class _InfoPanel extends StatelessWidget {
-  const _InfoPanel({required this.localizations});
+  const _InfoPanel({required this.localizations, required this.mode});
 
   /// 当前界面的多语言文案入口，确保准备提示不出现硬编码文本。
   final AppLocalizations localizations;
+
+  /// 当前测量模式，用于展示不同的时长和权益说明。
+  final MeasurementMode mode;
 
   @override
   Widget build(BuildContext context) {
@@ -86,16 +96,25 @@ class _InfoPanel extends StatelessWidget {
       ),
       child: Column(
         children: [
-          _InfoRow(label: localizations.dailyMeasurement, value: '75s'),
+          _InfoRow(
+            label: mode == MeasurementMode.deep
+                ? localizations.deepMeasurement
+                : localizations.dailyMeasurement,
+            value: '${mode.targetSeconds}s',
+          ),
           const SizedBox(height: 10),
           _InfoRow(
             label: localizations.captureProgress,
-            value: localizations.minimumDuration45s,
+            value: mode == MeasurementMode.deep
+                ? localizations.minimumDuration120s
+                : localizations.minimumDuration45s,
           ),
           const SizedBox(height: 10),
           _InfoRow(
             label: localizations.freeReportsLeft(3),
-            value: localizations.deductSuccessOnly,
+            value: mode == MeasurementMode.deep
+                ? localizations.proOnly
+                : localizations.deductSuccessOnly,
           ),
         ],
       ),

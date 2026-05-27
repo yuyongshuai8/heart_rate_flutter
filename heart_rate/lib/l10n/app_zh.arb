@@ -132,6 +132,8 @@
   "reSubscribe": "重新订阅",
   "month": "月",
   "year": "年",
+  "minimumDuration120s": "至少 120 秒",
+  "proOnly": "仅 Pro 可用",
   "minimumDuration45s": "至少 45 秒",
   "deductSuccessOnly": "仅成功扣减",
   "averageRriEvaluation": "本次测量的平均搏动间隔。",

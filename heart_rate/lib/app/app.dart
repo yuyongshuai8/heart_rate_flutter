@@ -6,6 +6,7 @@ import '../core/constants/app_supported_languages.dart';
 import '../core/localization/app_language_controller.dart';
 import '../core/network/api_client.dart';
 import '../core/session/app_session_controller.dart';
+import '../features/measurement/viewmodel/measurement_flow_view_model.dart';
 import '../features/paywall/viewmodel/paywall_view_model.dart';
 import '../features/profile/viewmodel/profile_view_model.dart';
 import '../features/reports/viewmodel/report_history_view_model.dart';
@@ -20,12 +21,14 @@ class HeartStressApp extends StatelessWidget {
     required ApiClient apiClient,
     required AppSessionController sessionController,
     required AppLanguageController languageController,
+    required MeasurementFlowViewModel measurementFlowViewModel,
     required PaywallViewModel paywallViewModel,
     required ProfileViewModel profileViewModel,
     required ReportHistoryViewModel reportHistoryViewModel,
   }) : _apiClient = apiClient,
        _sessionController = sessionController,
        _languageController = languageController,
+       _measurementFlowViewModel = measurementFlowViewModel,
        _paywallViewModel = paywallViewModel,
        _profileViewModel = profileViewModel,
        _reportHistoryViewModel = reportHistoryViewModel,
@@ -39,6 +42,9 @@ class HeartStressApp extends StatelessWidget {
 
   /// 全局语言控制器，驱动 MaterialApp locale。
   final AppLanguageController _languageController;
+
+  /// 测量流程控制器，驱动准备、采集、分析和报告生成。
+  final MeasurementFlowViewModel _measurementFlowViewModel;
 
   /// 支付页状态控制器。
   final PaywallViewModel _paywallViewModel;
@@ -59,6 +65,7 @@ class HeartStressApp extends StatelessWidget {
         Provider.value(value: _apiClient),
         ChangeNotifierProvider.value(value: _sessionController),
         ChangeNotifierProvider.value(value: _languageController),
+        ChangeNotifierProvider.value(value: _measurementFlowViewModel),
         ChangeNotifierProvider.value(value: _paywallViewModel),
         ChangeNotifierProvider.value(value: _profileViewModel),
         ChangeNotifierProvider.value(value: _reportHistoryViewModel),

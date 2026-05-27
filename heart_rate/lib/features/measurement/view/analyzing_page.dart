@@ -6,11 +6,16 @@ import 'package:provider/provider.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../model/measurement_mode.dart';
+import '../viewmodel/measurement_flow_view_model.dart';
 import '../../reports/viewmodel/report_history_view_model.dart';
 
 /// 短暂分析状态，测量完成后自动跳转到最新报告详情。
 class AnalyzingPage extends StatefulWidget {
-  const AnalyzingPage({super.key});
+  const AnalyzingPage({super.key, required this.mode});
+
+  /// 当前分析的测量模式。
+  final MeasurementMode mode;
 
   @override
   State<AnalyzingPage> createState() => _AnalyzingPageState();
@@ -20,16 +25,25 @@ class _AnalyzingPageState extends State<AnalyzingPage> {
   @override
   void initState() {
     super.initState();
-    // 模拟报告计算耗时；真实算法接入后这里改为等待分析任务完成。
-    Timer(const Duration(milliseconds: 1400), () {
-      if (!mounted) {
-        return;
-      }
-      final reportId =
-          context.read<ReportHistoryViewModel>().latestReport?.id ??
-          'daily-balanced';
-      context.go('/reports/$reportId');
-    });
+    unawaited(_generateAndOpenReport());
+  }
+
+  /// 生成并保存报告，成功后直接进入刚生成的报告详情。
+  Future<void> _generateAndOpenReport() async {
+    await Future<void>.delayed(const Duration(milliseconds: 1400));
+    if (!mounted) {
+      return;
+    }
+
+    final measurementViewModel = context.read<MeasurementFlowViewModel>();
+    final reportHistoryViewModel = context.read<ReportHistoryViewModel>();
+    final report = await measurementViewModel.finishSession();
+    final savedReport = await reportHistoryViewModel.saveReport(report);
+
+    if (!mounted) {
+      return;
+    }
+    context.go('/reports/${savedReport.id}');
   }
 
   @override

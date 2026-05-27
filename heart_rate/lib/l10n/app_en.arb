@@ -136,6 +136,8 @@
   "reSubscribe": "Subscribe again",
   "month": "month",
   "year": "year",
+  "minimumDuration120s": "120s min",
+  "proOnly": "Pro only",
   "minimumDuration45s": "45s min",
   "deductSuccessOnly": "Success only",
   "averageRriEvaluation": "Average rhythm interval for this measurement.",
